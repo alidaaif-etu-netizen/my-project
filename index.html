@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Client HTTP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="row">
+            <select id="method">
+                <option>GET</option>
+                <option>POST</option>
+                <option>PUT</option>
+                <option>DELETE</option>
+            </select>
+            <input type="text" id="url" placeholder="https://api.exemple.com/data" value="https://jsonplaceholder.typicode.com/todos/1">
+            <button id="sendBtn">Envoyer</button>
+        </div>
+
+        <div id="headersContainer">
+            <div class="row header-row">
+                <input type="text" class="h-key" placeholder="Header key (ex: Authorization)">
+                <input type="text" class="h-value" placeholder="Header value">
+                <button class="add-btn" id="addHeaderBtn">+</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <textarea id="body" placeholder="Body (JSON, texte...)"></textarea>
+        </div>
+
+        <hr>
+
+        <div class="response-area">
+            <div class="meta">
+                Statut: <span id="resStatus">--</span> | 
+                Temps: <span id="resTime">0</span>ms
+            </div>
+            <strong>Response body :</strong>
+            <pre id="resBody">En attente d'une requête...</pre>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
